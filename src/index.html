@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciclo Interativo de Notas Musicais</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Ciclo Interativo de Notas Musicais</h1>
+      <p>Use os botões ou o teclado (← → espaço) para navegar e tocar cada nota.</p>
+    </header>
+
+    <section class="display" aria-live="polite">
+      <div class="note-name" id="note-name">C</div>
+      <div class="note-frequency" id="note-frequency">261.63 Hz</div>
+      <div class="note-interval" id="note-interval">Fundamental</div>
+    </section>
+
+    <section class="circle-wrapper" aria-label="Círculo das notas">
+      <div class="note-circle" id="note-circle" role="list"></div>
+    </section>
+
+    <section class="rotation-controls" aria-label="Controle de rotação do círculo">
+      <button id="rotate-left" type="button" class="control-btn subtle" aria-label="Girar círculo para a esquerda">⟲ Girar</button>
+      <label class="rotation-slider" for="rotation-slider">Fundamental
+        <input id="rotation-slider" type="range" min="0" max="11" step="1" value="0" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" aria-label="Selecionar a fundamental no círculo" />
+        <span class="rotation-note" id="rotation-note">C</span>
+      </label>
+      <button id="rotate-right" type="button" class="control-btn subtle" aria-label="Girar círculo para a direita">Girar ⟳</button>
+    </section>
+
+    <section class="controls" aria-label="Controles de navegação e reprodução">
+      <button id="prev-btn" type="button" class="control-btn" aria-label="Nota anterior">⟨ Anterior</button>
+      <button id="play-btn" type="button" class="control-btn" aria-label="Tocar nota atual">▶︎ Tocar</button>
+      <button id="next-btn" type="button" class="control-btn" aria-label="Próxima nota">Próxima ⟩</button>
+    </section>
+
+    <section class="autoplay" aria-label="Modo automático">
+      <label class="switch">
+        <input type="checkbox" id="auto-toggle" />
+        <span class="slider"></span>
+      </label>
+      <div>
+        <strong>Modo automático</strong>
+        <p>Ao ativar, a sequência toca uma nova nota a cada <span id="interval-label">2.0</span> segundos.</p>
+      </div>
+    </section>
+
+    <div class="slider-control">
+      <input type="range" id="interval-slider" min="0.5" max="5" step="0.1" value="2" aria-label="Intervalo entre notas em modo automático" />
+    </div>
+  </main>
+
+  <footer>
+    <small>Crie suas próprias sequências editando a lista de notas em <code>app.js</code>.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

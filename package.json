@@ -1,0 +1,35 @@
+{
+  "name": "interactive-note-cycle-desktop",
+  "version": "1.0.0",
+  "description": "Aplicativo desktop com o ciclo interativo de notas musicais.",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "package": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.example.interactivenotecycle",
+    "productName": "Ciclo de Notas",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "src/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.1.4",
+    "electron-builder": "^24.9.1"
+  }
+}
